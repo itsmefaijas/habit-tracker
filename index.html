@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Habit Tracker — private, simple, offline</title>
+<meta name="description" content="Track daily habits in your browser: one tap to check in, streaks, weekly goals, a year heatmap for each habit and CSV export. No account, nothing uploaded.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Habit Tracker</h1><p id="today"></p></header>
+<main>
+<section class="card">
+  <form id="addf" class="row"><input id="emoji" value="✅" aria-label="Emoji" style="width:3.5rem;text-align:center" maxlength="4"><input id="name" placeholder="New habit, e.g. Read 20 minutes" aria-label="Habit name" style="flex:1" maxlength="60"><label class="field">Days a week<select id="goal"><option>7</option><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><button class="primary" type="submit">Add habit</button></form>
+  <p class="note" id="summary"></p>
+  <div id="list"></div>
+</section>
+<section class="card"><h2>Backup</h2><div class="row"><button type="button" id="csv">Download CSV</button><button type="button" id="json">Download backup</button><label class="btn">Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label></div><p class="note" id="bmsg"></p></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/habit-tracker">Source on GitHub</a> · MIT · Your habits stay in this browser.</footer>
+<script src="habits.js"></script><script src="app.js"></script>
+</body></html>

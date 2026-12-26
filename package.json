@@ -1,0 +1,1 @@
+{ "name": "habit-tracker", "version": "1.0.0", "private": true, "description": "Private daily habit tracker with streaks, weekly goals and a year heatmap", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
