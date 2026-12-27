@@ -19,3 +19,21 @@ test('heatmap and csv', () => {
   assert.ok(m[52][4].done); assert.ok(m[52][6].future); assert.ok(!m[52][5].future);
   assert.equal(H.toCSV([{ name: 'Read, 20 min', dates: ['2026-12-25'] }]), 'habit,date\n"Read, 20 min",2026-12-25\n');
 });
+test('scheduled streaks skip rest days', () => {
+  const opt = { days: [0, 2, 4] }; // Mon Wed Fri
+  const d = ['2026-12-14', '2026-12-16', '2026-12-18', '2026-12-21', '2026-12-23'];
+  const s = H.streaks2(d, '2026-12-24', opt); assert.equal(s.current, 5); assert.equal(s.best, 5);
+  assert.equal(H.streaks2(d, '2026-12-26', opt).current, 0, 'missed Friday');
+  assert.equal(H.streaks2(d, '2026-12-26', { days: [0, 2, 4], skips: ['2026-12-25'] }).current, 5, 'skipped day keeps it');
+  assert.equal(H.streaks2(['2026-12-25', '2026-12-26'], '2026-12-26').current, 2);
+  assert.ok(H.sched({ days: [5, 6] }, '2026-12-26')); assert.ok(!H.sched({ days: [5, 6] }, '2026-12-25'));
+});
+test('strength, weekdays, month, counts, milestones, clean', () => {
+  const all = []; for (let i = 0; i < 60; i++) all.push(H.addDays('2026-12-26', -i));
+  assert.ok(H.strength(all, '2026-12-26') > 90); assert.equal(H.strength([], '2026-12-26'), 0);
+  const w = H.weekdayStats(['2026-12-21', '2026-12-14'], '2026-12-27', 14); assert.equal(w[0].done, 2); assert.equal(w[0].rate, 100); assert.equal(w[1].rate, 0);
+  const g = H.monthGrid('2026-12'); assert.equal(g[0][0], null); assert.equal(g[0][1], '2026-12-01'); assert.equal(g[g.length - 1].filter(Boolean).pop(), '2026-12-31');
+  const h = { dates: [], target: 3 }; H.bump(h, '2026-12-26', 1); H.bump(h, '2026-12-26', 1); assert.deepEqual(h.dates, []); H.bump(h, '2026-12-26', 1); assert.deepEqual(h.dates, ['2026-12-26']); H.bump(h, '2026-12-26', -1); assert.deepEqual(h.dates, []);
+  assert.deepEqual(H.milestone(22), { got: [3, 7, 14, 21], next: 30 });
+  assert.equal(H.clean(['2026-12-20'], '2026-12-01', '2026-12-26'), 6); assert.equal(H.clean([], '2026-12-25', '2026-12-26'), 2);
+});
